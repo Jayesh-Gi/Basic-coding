@@ -40,3 +40,5 @@
 // image.setAttribute("alt","Nature Image")
 
 // console.log(image);
+
+

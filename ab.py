@@ -292,24 +292,78 @@
 #         col_sum += matrix[i][j]
 #     print(col_sum)
 
-matrix = [
-    [12,5,30],
-    [8,40,2]
-]
-maximum = matrix[0][0]
-for row in matrix:
-    for num in row:
-        if num > maximum:
-            maximum = num
-print(maximum)
+# matrix = [
+#     [12,5,30],
+#     [8,40,2]
+# ]
+# maximum = matrix[0][0]
+# for row in matrix:
+#     for num in row:
+#         if num > maximum:
+#             maximum = num
+# print(maximum)
 
-matrix = [
-    [12,5,30],
-    [8,40,2]
-]
-minimum = matrix[0][0]
-for row in matrix:
-    for num in row:
-        if num < minimum:
-            minimum = num
-print(minimum)
+# matrix = [
+#     [12,5,30],
+#     [8,40,2]
+# ]
+# minimum = matrix[0][0]
+# for row in matrix:
+#     for num in row:
+#         if num < minimum:
+#             minimum = num
+# print(minimum)
+
+# n = int(input())
+# matrix = []
+# for i in range(n):
+#     row = []
+#     for j in range(n):
+#         num = int(input())
+#         row.append(num)
+#     matrix.append(row)
+# print(matrix) 
+
+# matrix = [
+#     [1, 2, 3],
+#     [4, 5, 6],
+#     [7, 8, 9]
+# ]
+
+# if matrix[i]==matrix[j]:
+#     print(matrix)
+
+# Read capacity from Line 1
+
+capacity = int(input().strip())
+
+workshop_counts = {}
+unique_students = set()
+
+# Read 3 pairs of (student name, workshop name) across Lines 2-7
+for _ in range(3):
+    student = input().strip()
+    workshop = input().strip()
+    
+    # Rule 2: Track unique students
+    unique_students.add(student)
+    
+    # Rule 1: Count every registration per workshop
+    workshop_counts[workshop] = workshop_counts.get(workshop, 0) + 1
+
+# Read target workshop from Line 8
+target_workshop = input().strip()
+
+# Rule 3: Determine status for the selected workshop
+count = workshop_counts.get(target_workshop, 0)
+
+if count >= capacity:
+    status = "Full"
+elif count >= capacity - 1:
+    status = "Almost Full"
+else:
+    status = "Available"
+
+# Print results (adjust labels/order to match the cut-off Output Format section)
+print("Unique students:", len(unique_students))
+print(f"{target_workshop}: {count} ({status})")
